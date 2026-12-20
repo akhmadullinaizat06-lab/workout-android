@@ -6,12 +6,17 @@ android {
     namespace 'ru.akhmad.workout'
     compileSdk 34
 
+    buildFeatures {
+        buildConfig true
+    }
+
     defaultConfig {
         applicationId "ru.akhmad.workout"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 3
+        versionName "1.2"
+        buildConfigField "String", "SERVER_SECRET", "\"${System.getenv('ANDROID_SERVER_KEY') ?: ''}\""
     }
 
     signingConfigs {
